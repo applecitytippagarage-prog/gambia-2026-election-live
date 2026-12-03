@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0b1f33">
+  <meta name="description" content="Gambia election countdown and constituency-by-constituency polling station results dashboard.">
   <title>Gambia 2026 Election Live</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,72 +15,55 @@
   <main class="dashboard">
     <header class="topbar">
       <div class="brand">
-        <div class="flag" aria-label="Flag of The Gambia">
-          <span></span><span></span><span></span>
-        </div>
-        <div>
-          <p class="eyebrow">THE GAMBIA</p>
-          <h1>Election <strong>Live</strong></h1>
-        </div>
+        <div class="flag" role="img" aria-label="Flag of The Gambia"><span></span><span></span><span></span></div>
+        <div><p class="eyebrow">THE GAMBIA</p><h1>Election <strong>Live</strong></h1></div>
       </div>
-      <div class="live-status">
-        <span class="pulse"></span>
-        <div><small>NATIONAL ELECTION</small><strong id="statusLabel">COUNTDOWN</strong></div>
-      </div>
+      <div class="live-status"><span class="pulse"></span><div><small>NATIONAL ELECTION</small><strong id="statusLabel">COUNTDOWN</strong></div></div>
     </header>
 
     <section class="countdown-card" aria-labelledby="countdownHeading">
-      <div class="card-label">
-        <span>OFFICIAL ELECTION DAY</span>
-        <time datetime="2026-12-05T09:00:00+00:00">05 DECEMBER 2026 · 09:00 GMT</time>
-      </div>
+      <div class="card-label"><span>OFFICIAL ELECTION DAY</span><time datetime="2026-12-05T09:00:00+00:00">05 DECEMBER 2026 · 09:00 GMT</time></div>
       <h2 id="countdownHeading">Election countdown</h2>
-      <div class="countdown" role="timer" aria-live="polite">
-        <div><strong id="days">000</strong><span>DAYS</span></div>
-        <b>:</b>
-        <div><strong id="hours">00</strong><span>HOURS</span></div>
-        <b>:</b>
-        <div><strong id="minutes">00</strong><span>MINUTES</span></div>
-        <b>:</b>
+      <div class="countdown" role="timer" aria-live="off">
+        <div><strong id="days">000</strong><span>DAYS</span></div><b>:</b>
+        <div><strong id="hours">00</strong><span>HOURS</span></div><b>:</b>
+        <div><strong id="minutes">00</strong><span>MINUTES</span></div><b>:</b>
         <div><strong id="seconds">00</strong><span>SECONDS</span></div>
       </div>
     </section>
 
     <section class="results-section" aria-labelledby="resultsHeading">
       <div class="section-heading">
-        <div>
-          <p class="eyebrow">PRESIDENTIAL ELECTION</p>
-          <h2 id="resultsHeading">Live results</h2>
-        </div>
-        <div class="source-state"><span id="sourceBadge">AWAITING DATA</span></div>
+        <div><p class="eyebrow">PRESIDENTIAL ELECTION</p><h2 id="resultsHeading">Results by constituency &amp; polling station</h2></div>
+        <div class="source-state"><span id="sourceBadge">AWAITING OFFICIAL DATA</span></div>
       </div>
+      <p class="results-intro">View each candidate's reported votes at every polling station, grouped by constituency. Use the filters to find a constituency or station.</p>
 
-      <div id="resultsGrid" class="results-grid">
-        <article class="result-card placeholder">
-          <div class="candidate-info">
-            <span class="candidate-number">—</span>
-            <div><small>CANDIDATE</small><h3>Results not yet available</h3></div>
-          </div>
-          <div class="vote-info"><strong>—</strong><span>VOTES</span></div>
-          <div class="track"><span style="width:0"></span></div>
-        </article>
+      <section class="overall-results" aria-labelledby="overallHeading">
+        <h3 id="overallHeading">National candidate totals</h3>
+        <div id="resultsGrid" class="results-grid" aria-live="polite"></div>
+      </section>
+
+      <div class="filter-bar">
+        <label>Constituency
+          <select id="constituencyFilter"><option value="">All constituencies</option></select>
+        </label>
+        <label>Find polling station
+          <input id="stationSearch" type="search" placeholder="Search station name or code" autocomplete="off">
+        </label>
+        <p id="coverageCount" class="coverage-count" aria-live="polite"></p>
+      </div>
+      <div id="constituencyResults" class="constituency-results" aria-live="polite">
+        <div class="empty-state"><strong>Polling station results not yet available</strong><p>Station-level data will appear here when an official dataset is added. No polling station or vote totals are being estimated.</p></div>
       </div>
 
       <footer class="results-footer">
-        <div class="updated">
-          <span>LAST UPDATED</span>
-          <strong id="lastUpdated">—</strong>
-        </div>
-        <a href="https://iec.gm" target="_blank" rel="noopener noreferrer">
-          OFFICIAL SOURCE: IEC.GM <span>↗</span>
-        </a>
+        <div class="updated"><span>LAST UPDATED</span><strong id="lastUpdated">—</strong></div>
+        <a id="officialSource" href="https://iec.gm" target="_blank" rel="noopener noreferrer">OFFICIAL SOURCE: IEC.GM <span>↗</span></a>
       </footer>
     </section>
 
-    <aside class="notice">
-      <span>i</span>
-      <p>Results shown here are only published after verification. Displayed data is not official until confirmed by the Independent Electoral Commission (IEC).</p>
-    </aside>
+    <aside class="notice"><span>i</span><p>Figures are not official unless confirmed by the Independent Electoral Commission (IEC). Coverage can only be called complete when the source dataset accounts for every constituency and polling station. Check the source and status before sharing.</p></aside>
   </main>
   <script src="app.js"></script>
 </body>
